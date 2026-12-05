@@ -19,3 +19,14 @@ Compruebe: python verificar.py g1
 
 # Escriba TODO su código debajo de esta línea
 
+import pandas as pd
+
+from pathlib import Path
+
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(RUTA) #Aquí se lee el archivo CSV 
+
+print("Primero las 5 filas: \n", datos.head()) #Muestra las primeras 5 líneas
+print("Ultimas 3 filas: \n", datos.head(3))#Muestra las útimas 3 l´´ineas
+print("Filas y columnas: ",datos.shape())
+print("Nombres de las columnas: " , list(datos.column))
