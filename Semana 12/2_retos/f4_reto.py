@@ -17,3 +17,14 @@ Compruebe: python verificar.py r4
 
 # Escriba TODO su código debajo de esta línea
 
+
+
+filtro = datos["Año"].between(2000, 2009)
+dos_mil = datos[filtro]
+
+filtro = (datos["Nacimientos"] < 60000) & (datos["Defunciones"] > 25000)
+criticos = datos[filtro]
+
+filtro = (datos["Año"]<1955) | (datos["Defunciones"]>2020)
+orillas = datos[filtro]
+

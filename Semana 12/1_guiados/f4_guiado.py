@@ -33,4 +33,4 @@ extremos = datos[filtro]
 filtro = datos["Año"].between(1970, 1979)
 setentas = datos[filtro]
 
-print("Tablas de los años 90: "
+print("Tablas de los años 90: ")

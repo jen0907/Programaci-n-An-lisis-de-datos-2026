@@ -20,3 +20,40 @@ Compruebe: python verificar.py datos
 
 # Escriba TODO su código debajo de esta línea
 
+
+from pathlib import Path
+import pandas as pd
+
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+
+
+def cargar_datos(ruta):
+    """Carga los datos del archivo CSV."""
+    try:
+        datos = pd.read_csv(ruta)
+        return datos
+
+    except FileNotFoundError:
+        print("No se encontró el archivo CSV.")
+        return None
+
+
+def agregar_saldo(datos):
+    """Devuelve una copia con la columna Saldo."""
+    resultado = datos.copy()
+
+    resultado["Saldo"] = (
+        resultado["Nacimientos"] - resultado["Defunciones"]
+    )
+
+    return resultado
+
+
+if __name__ == "__main__":
+
+    datos = cargar_datos(RUTA)
+
+    if datos is not None:
+        preparados = agregar_saldo(datos)
+
+        print(preparados.head())

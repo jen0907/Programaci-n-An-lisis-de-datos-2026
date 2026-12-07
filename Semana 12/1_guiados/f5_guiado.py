@@ -18,7 +18,7 @@ Compruebe: python verificar.py g5
 
 import pandas as pd
 
-import numpy as pd
+import numpy as np
 
 from pathlib import Path
 

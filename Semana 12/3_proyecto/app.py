@@ -30,3 +30,98 @@ Compruebe: python verificar.py app
 
 # Escriba TODO su código debajo de esta línea
 
+
+from pathlib import Path
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from datos import cargar_datos, agregar_saldo
+from analisis import (
+    filtrar_periodo,
+    anios_saldo_menor,
+    resumen,
+    anio_mayor
+)
+
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+
+def graficar(datos, archivo):
+    #Genera un gráfico de nacimientos y defunciones.
+
+    resultado = datos.plot(
+        x="Año",
+        y=["Nacimientos", "Defunciones"],
+        title="Nacimientos y defunciones por año"
+    )
+
+    resultado.set_ylabel("Cantidad de personas")
+
+    plt.savefig(archivo)
+
+    return resultado
+
+
+def main():
+    #Ejecuta el menú principal del proyecto.
+
+    datos = cargar_datos(RUTA)
+
+    if datos is None:
+        return
+
+    datos = agregar_saldo(datos)
+    while True:
+        print("\n===== MENÚ PRINCIPAL =====")
+        print("1. Resumen general")
+        print("2. Ver un periodo")
+        print("3. Años con saldo menor que un límite")
+        print("4. Año récord de nacimientos y de defunciones")
+        print("5. Gráfico")
+        print("0. Salir")
+
+        try:
+            opcion = int(input("Seleccione una opción: "))
+
+            if opcion == 1:
+                print("\nResumen general:")
+                print(resumen(datos))
+
+            elif opcion == 2:
+                inicio = int(input("Ingrese el año inicial: "))
+                fin = int(input("Ingrese el año final: "))
+
+                print(filtrar_periodo(datos, inicio, fin))
+
+            elif opcion == 3:
+                limite = int(input("Ingrese el límite de saldo: "))
+
+                print(anios_saldo_menor(datos, limite))
+
+            elif opcion == 4:
+                print(
+                    "Año con más nacimientos:",
+                    anio_mayor(datos, "Nacimientos")
+                )
+
+                print(
+                    "Año con más defunciones:",
+                    anio_mayor(datos, "Defunciones")
+                )
+
+            elif opcion == 5:
+                graficar(datos, "grafico.png")
+                plt.show()
+
+            elif opcion == 0:
+                print("Saliendo del programa...")
+                break
+
+            else:
+                print("Opción no válida. Intente nuevamente.")
+
+        except ValueError:
+            print("Error: debe ingresar un número válido.")
+
+
+if __name__ == "__main__":
+    main()
