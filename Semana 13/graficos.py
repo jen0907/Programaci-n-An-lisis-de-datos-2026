@@ -36,3 +36,21 @@ Compruebe: python verificar.py graficos
 """
 
 # Escriba TODO su código debajo de esta línea
+import matplotlib.pyplot as plt
+
+def graficar_tendencia(df):
+  serie_x = "Año"
+  filtro = ["Nacimientos","Defunciones"]
+  ejes = df.plot(x= serie_x, y=filtro, 
+                title ="Nacimientos y defunciones por año en Costa Rica",
+                xlabel = "Año", ylabel = "Cantidad de personas",
+                figsize = (10,6))
+  
+  ejes.set_xlabel("Año")
+  plt.show() 
+  
+  
+if __name__ == "__main__":
+    from datos import preparar_datos
+    df = preparar_datos()
+    print("\n Resumen de los datos:", graficar_tendencia(df))

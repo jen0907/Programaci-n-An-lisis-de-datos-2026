@@ -43,3 +43,47 @@ Compruebe: python verificar.py analisis
 """
 
 # Escriba TODO su código debajo de esta línea
+
+def resumen(df):
+     resumen = {
+          "anios" : len(df), 
+          "total_nacimientos" : int(df["Nacimientos"].sum()),
+          "total_defunciones" : int(df["Defunciones"].sum()),
+          "promedio_nacimientos": df["Nacimientos"].mean
+     }
+     return resumen
+
+def filtrar_periodo(df, inicio, fin):
+     """
+          Esta función filtra los datos de un DataFrame según un rango de años especificado por los parámetros 'inicio' y 'fin'. Devuelve un nuevo DataFrame que contiene solo las filas cuyo año esté dentro del rango especificado, incluyendo los años de inicio y fin.
+          Parámetros:
+          df (pandas.DataFrame): El DataFrame que contiene los datos a filtrar. Se espera que tenga una columna llamada 'Año'.
+          inicio (int): El año de inicio del rango de filtrado.
+          fin (int): El año de fin del rango de filtrado.
+          Retorna:
+          pandas.DataFrame: Un nuevo DataFrame que contiene solo las filas cuyo año esté entre 'inicio' y 'fin', ambos incluidos.
+     """
+     filtro = (df["Año"] >= inicio) & (df["Año"] <= fin)
+     return df.loc[filtro]
+
+def anios_saldo_menor(df, limite):
+     filtro = df["Saldo"] < limite
+     return df.loc[filtro][["Año", "Saldo"]]
+def anio_mayor(df, columna):
+     max_fila = df.loc[df[columna].idxmax()]
+     return (int(max_fila["Año"]), int(max_fila[columna]))
+def nacimientos_menor(df):
+     min_fila = df.loc[df["Nacimientos"].idxmin()]
+     return (int(min_fila["Año"]), int(min_fila["Nacimientos"]))
+def defunciones_menor(df):
+     min_fila = df.loc[df["Defunciones"].idxmin()]
+     return (int(min_fila["Año"]), int(min_fila["Defunciones"]))
+def mi_pregunta(df):
+     "¿Cual considera que es el año que ha tenido mas defunciones en el último siglo?"
+     resultado = df.loc[df["Defunciones"].idxmax()]
+     return (int(resultado["Año"]), int(resultado["Defunciones"]))
+     print("El año con más defunciones en el último siglo es:", resultado["Año"], "con un total de:", resultado["Defunciones"], "defunciones.")
+     
+if __name__== "__main__":
+     from datos import preparar_datos
+     df = preparar_datos()
