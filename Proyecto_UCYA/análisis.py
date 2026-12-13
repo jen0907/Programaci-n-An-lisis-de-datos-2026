@@ -49,7 +49,12 @@ def estadistica_tabla(resultados):
     promedio_recursos, 
     promedio_actividades]
     
-    return tabla
+    print(tabla.to_string(formatters={
+    "Registros Totales": "{:.0f}".format,
+    "Días Activos": "{:.2f}".format,
+    "Recursos diferentes": "{:.2f}".format,
+    "Tipos de Actividades": "{:.2f}".format
+}))
 
 #Creé un diccionario con palabras clave y su respectiva función 
 
