@@ -40,10 +40,15 @@ def cargar_datos(ruta):
     
 if __name__ == "__main__":
     datos = cargar_datos(RUTA)
-
-    print(datos.info())
-    print(datos.isnull().sum())
-    print(datos[datos["Origen"].isnull()])
-    print(datos["Nombre completo del usuario"].unique())
+    
+    if datos is None:
+        print("No se pudieron cargar los datos.")
+        exit()
+    else:
+                
+        print(datos.info())
+        print(datos.isnull().sum())
+        print(datos[datos["Origen"].isnull()])
+        print(datos["Nombre completo del usuario"].unique())
 
 #Se finaliza la corección 
