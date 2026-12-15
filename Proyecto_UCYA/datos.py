@@ -8,7 +8,7 @@ import pandas as pd
 from pathlib import Path
 from io import StringIO
 
-#Realizamos las importaciones necesarias para la carga de datos 
+#Importamos las librerías necesarias para la lectura y procesamiento del archivo CSV. 
 
 RUTA = Path(__file__).parent / "docentes_ucya_5_docentes_4_semanas.csv"
 
@@ -16,7 +16,7 @@ def cargar_datos(ruta):
     try:
         with open(ruta, encoding="utf-8-sig") as archivo:
             lineas = archivo.readlines()
-#Lo que sucedió fue que se debían de realizar corecciones con las líneas ya que habían registros que tenían datos no válidos 
+#Corregimos las líneas del CSV que presentan inconsistencias en el formato de las comillas.
         lineas_corregidas = []
 
         for linea in lineas:
@@ -33,7 +33,7 @@ def cargar_datos(ruta):
     format="%d/%m/%y %H:%M:%S"
 )
         return datos
-#Se realizó la corección con la fecha ya que la fecha estaba en formato str y no en date time 
+#Convertimos la columna Hora al formato datetime para facilitar el análisis de fechas. 
     except FileNotFoundError:
         print(f"Error: El archivo {ruta} no existe.")
         return None
@@ -46,9 +46,9 @@ if __name__ == "__main__":
         exit()
     else:
                 
-        print(datos.info())
+        datos.info()
         print(datos.isnull().sum())
         print(datos[datos["Origen"].isnull()])
         print(datos["Nombre completo del usuario"].unique())
 
-#Se finaliza la corección 
+#Eliminarlo. 

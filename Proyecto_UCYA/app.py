@@ -1,6 +1,16 @@
-#A continuación vamos a proceder con la creación del programa con los respectivos gráficos
+# Importamos las funciones necesarias de los módulos del proyecto.
 
-#Realizo nuevamente la importación necesaria con la única diferencia de que no ingreso aún matplolib
+# Verificamos la carga correcta de los datos antes de iniciar el sistema.
+
+# Calculamos los indicadores generales.
+
+# Inicializamos el menú principal del sistema.
+
+# Mostramos las opciones disponibles para el usuario.
+
+# Ejecutamos la función correspondiente según la opción seleccionada.
+
+# Finalizamos el programa cuando el usuario selecciona la opción de salida.
 
 from datos import cargar_datos, RUTA
 from análisis import resumen, estadistica_tabla, consulta_docente
