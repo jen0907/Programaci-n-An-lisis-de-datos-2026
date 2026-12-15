@@ -56,6 +56,17 @@ def estadistica_tabla(resultados):
     "Tipos de Actividades": "{:.2f}".format
 }))
 
+def consulta_docente(resultados, docente):
+    registros = resultados["registros"][docente]
+    fechas = resultados["fechas"][docente]
+    recursos = resultados["recursos"][docente]
+    actividades = resultados["actividades"][docente]
+    
+    print("Docente seleccionado:", docente)
+    print("Registros:", registros)
+    print("Días activos:", fechas)
+    print("Recursos:", recursos)
+    print("Actividades:", actividades)
 #Creé un diccionario con palabras clave y su respectiva función 
 
 

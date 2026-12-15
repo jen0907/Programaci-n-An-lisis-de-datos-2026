@@ -5,9 +5,7 @@
 #A continuación el código para datos.py
 
 import pandas as pd
-
 from pathlib import Path
-import pandas as pd 
 from io import StringIO
 
 #Realizamos las importaciones necesarias para la carga de datos 
