@@ -41,3 +41,92 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+
+from fundamentos import pedir_anio
+from datos import preparar_datos
+from analisis import resumen, planta_record
+from graficos import graficar_por_anio
+
+def mostrar_menu():
+   print("\n========== MENÚ PRINCIPAL ==========") 
+   print("1. Resumen general")
+   print("2. Planta récord de un año")
+   print("3. Generar gráfico")
+   print("0. Salir")
+print("====================================")
+
+
+def main():
+
+    datos_cr26 = preparar_datos()
+
+    if datos_cr26 is None:
+        print("No fue posible cargar los datos. El programa finalizará.")
+        return
+
+    while True:
+
+        mostrar_menu()
+
+        opcion_cr26 = input("Seleccione una opción: ").strip()
+
+        if opcion_cr26 == "1":
+
+            resumen_cr26 = resumen(datos_cr26)
+
+            print("\n========== RESUMEN GENERAL ==========")
+            print("Registros:", resumen_cr26["registros"])
+            print("Plantas:", resumen_cr26["plantas"])
+            print("Total generado:", resumen_cr26["total_gwh"], "GWh")
+            print("Porcentaje de energía hídrica:", resumen_cr26["porcentaje_hidrica"], "%")
+
+        elif opcion_cr26 == "2":
+
+            minimo_cr26 = int(datos_cr26["Año"].min())
+            maximo_cr26 = int(datos_cr26["Año"].max())
+
+            anio_cr26 = pedir_anio(minimo_cr26, maximo_cr26)
+
+            resultado_cr26 = planta_record(datos_cr26, anio_cr26)
+
+            if resultado_cr26 is not None:
+
+                planta_cr26, energia_cr26 = resultado_cr26
+
+                print("\n========== PLANTA RÉCORD ==========")
+                print("Año:", anio_cr26)
+                print("Planta:", planta_cr26)
+                print("Energía generada:", round(energia_cr26 / 1_000_000, 1), "GWh")
+
+            else:
+                print("No hay registros para ese año.")
+
+        elif opcion_cr26 == "3":
+
+            fuente_cr26 = input(
+                "Ingrese la fuente (deje vacío para todas): "
+            ).strip()
+
+            if fuente_cr26 == "":
+                fuente_cr26 = None
+
+            graficar_por_anio(
+                datos_cr26,
+                "grafico_anios.png",
+                fuente_cr26
+            )
+
+            print("Gráfico guardado como grafico_anios.png")
+
+        elif opcion_cr26 == "0":
+
+            print("¡Gracias por utilizar el programa!")
+            break
+
+        else:
+
+            print("Opción no válida. Intente nuevamente.")
+
+
+if __name__ == "__main__":
+    main()

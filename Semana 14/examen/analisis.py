@@ -40,3 +40,53 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+from datos import preparar_datos
+def resumen(datos):
+
+    if datos.empty:
+        return {
+            "registros": 0,
+            "plantas": 0,
+            "total_gwh": 0.0,
+            "porcentaje_hidrica": 0.0
+        }
+
+    registros = len(datos)
+    plantas = datos["Planta"].nunique()
+    energia_total = datos["Energia_Total"].sum()
+    total_gwh = round(energia_total / 1_000_000, 1)
+
+    energia_hidrica = datos.loc[datos["Fuente"] == "Hídrica", "Energia_Total"].sum()
+    porcentaje_hidrica = round((energia_hidrica / energia_total) * 100, 1)
+
+    return {
+        "registros": registros,
+        "plantas": plantas,
+        "total_gwh": total_gwh,
+        "porcentaje_hidrica": porcentaje_hidrica
+    }
+
+def planta_record(datos, anio):
+
+    datos_anio = datos[datos["Año"] == anio]
+
+    if datos_anio.empty:
+        return None
+
+    produccion_plantas = datos_anio.groupby("Planta")["Energia_Total"].sum()
+
+    planta_ganadora = produccion_plantas.idxmax()
+    energia_maxima = int(produccion_plantas.max())
+
+    return planta_ganadora, energia_maxima
+
+if __name__ == "__main__":
+
+    datos = preparar_datos()
+
+    if datos is not None:
+        print("Resumen general:")
+        print(resumen(datos))
+
+        print("\nPlanta con mayor producción:")
+        print(planta_record(datos, 2020))

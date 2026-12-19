@@ -37,9 +37,32 @@ Revisamos:  python comprobar.py
 
 # Escribimos TODO nuestro código debajo de esta línea
 
+def  a_gwh(kwh_cr26):
+     """Convierte kWh a GWh y devuelve el resultado con un decimal."""
+     gwh_cr26 = kwh_cr26 / 1_000_000
+     return round(gwh_cr26, 1)
+
+
+
+def pedir_anio(minimo, maximo):
+     while True:
+          try:
+               anio_cr26 = int(input("Ingrese el año: "))
+
+          except ValueError:
+               print("Error: debe ingresar un año entero.")
+               continue
+
+          if anio_cr26 >= minimo and anio_cr26 <= maximo:
+               return anio_cr26
+          else: 
+               print("El año ingresado se encuentra fuera del límite permitido.")
 
 
 
 if __name__ == "__main__":
-     pass
-     #TODO Aquí va el código de pruebas de este modulo
+ #TODO Aquí va el código de pruebas de este modulo
+     anio_cr26 = pedir_anio(2019, 2025)
+     print("Año seleccionado:", anio_cr26)
+     print(type(anio_cr26))
+
